@@ -3,6 +3,7 @@ import { LogOut, Menu, PawPrint, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { ROLE_LABEL } from "@/lib/auth";
+import { usePetCare } from "@/lib/petcare-store";
 
 const OWNER_LINKS = [
   { to: "/owner", label: "Inicio" },
@@ -23,6 +24,12 @@ export function Navbar() {
   const { session, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { bookings } = usePetCare();
+  const badge: Record<string, number> = {
+    "/provider/requests": bookings.filter((b) => b.providerEmail === session?.email && b.status === "pending").length,
+    "/owner/bookings": bookings.filter((b) => b.ownerEmail === session?.email && !b.seenByOwner).length,
+  };
+  const Badge = ({ to }: { to: string }) => (badge[to] ? <span className="ml-1 rounded-full bg-accent px-1.5 text-xs font-bold text-accent-foreground">{badge[to]}</span> : null);
   const links = session?.role === "owner" ? OWNER_LINKS : session?.role === "provider" ? PROVIDER_LINKS : [];
 
   const doLogout = () => {
@@ -41,7 +48,7 @@ export function Navbar() {
         <nav className="ml-6 hidden flex-1 gap-1 md:flex">
           {links.map((l) => (
             <Link key={l.to} to={l.to} activeOptions={{ exact: true }} className="rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
-              {l.label}
+              {l.label}<Badge to={l.to} />
             </Link>
           ))}
         </nav>
@@ -70,7 +77,7 @@ export function Navbar() {
       {open && session && (
         <div className="border-t border-border px-4 py-3 md:hidden">
           {links.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 font-semibold hover:bg-muted">{l.label}</Link>
+            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 font-semibold hover:bg-muted">{l.label}<Badge to={l.to} /></Link>
           ))}
           <button onClick={doLogout} className="mt-2 flex w-full items-center gap-2 rounded-lg bg-accent px-3 py-2 font-bold text-accent-foreground">
             <LogOut className="h-4 w-4" /> Cerrar sesión
