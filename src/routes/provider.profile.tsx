@@ -37,7 +37,7 @@ function ProfilePage() {
     if (!f.city.trim()) er.city = "La ciudad es obligatoria";
     if (f.phone.replace(/\D/g, "").length < 7) er.phone = "Ingresa un teléfono válido";
     setErrors(er);
-    if (Object.keys(er).length) return toast.error("Revisa los campos marcados");
+    if (Object.keys(er).length) { toast.error("Revisa los campos marcados"); return; }
     saveProfile(f);
     toast.success("Perfil guardado");
   };
