@@ -10,33 +10,192 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as ProviderRouteImport } from './routes/provider'
+import { Route as OwnerIndexRouteImport } from './routes/owner.index'
+import { Route as OwnerBookingsRouteImport } from './routes/owner.bookings'
+import { Route as OwnerPetsRouteImport } from './routes/owner.pets'
+import { Route as OwnerProfileRouteImport } from './routes/owner.profile'
+import { Route as OwnerServicesRouteImport } from './routes/owner.services'
+import { Route as ProviderIndexRouteImport } from './routes/provider.index'
+import { Route as ProviderProfileRouteImport } from './routes/provider.profile'
+import { Route as ProviderRequestsRouteImport } from './routes/provider.requests'
+import { Route as ProviderScheduleRouteImport } from './routes/provider.schedule'
+import { Route as ProviderServicesRouteImport } from './routes/provider.services'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProviderRoute = ProviderRouteImport.update({
+  id: '/provider',
+  path: '/provider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerIndexRoute = OwnerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerBookingsRoute = OwnerBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerPetsRoute = OwnerPetsRouteImport.update({
+  id: '/pets',
+  path: '/pets',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerProfileRoute = OwnerProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const OwnerServicesRoute = OwnerServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => OwnerRoute,
+} as any)
+const ProviderIndexRoute = ProviderIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProviderRoute,
+} as any)
+const ProviderProfileRoute = ProviderProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ProviderRoute,
+} as any)
+const ProviderRequestsRoute = ProviderRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => ProviderRoute,
+} as any)
+const ProviderScheduleRoute = ProviderScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => ProviderRoute,
+} as any)
+const ProviderServicesRoute = ProviderServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => ProviderRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/owner': typeof OwnerRouteWithChildren
+  '/provider': typeof ProviderRouteWithChildren
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/pets': typeof OwnerPetsRoute
+  '/owner/profile': typeof OwnerProfileRoute
+  '/owner/services': typeof OwnerServicesRoute
+  '/provider/profile': typeof ProviderProfileRoute
+  '/provider/requests': typeof ProviderRequestsRoute
+  '/provider/schedule': typeof ProviderScheduleRoute
+  '/provider/services': typeof ProviderServicesRoute
+  '/owner/': typeof OwnerIndexRoute
+  '/provider/': typeof ProviderIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/pets': typeof OwnerPetsRoute
+  '/owner/profile': typeof OwnerProfileRoute
+  '/owner/services': typeof OwnerServicesRoute
+  '/provider/profile': typeof ProviderProfileRoute
+  '/provider/requests': typeof ProviderRequestsRoute
+  '/provider/schedule': typeof ProviderScheduleRoute
+  '/provider/services': typeof ProviderServicesRoute
+  '/owner': typeof OwnerIndexRoute
+  '/provider': typeof ProviderIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/owner': typeof OwnerRouteWithChildren
+  '/provider': typeof ProviderRouteWithChildren
+  '/owner/bookings': typeof OwnerBookingsRoute
+  '/owner/pets': typeof OwnerPetsRoute
+  '/owner/profile': typeof OwnerProfileRoute
+  '/owner/services': typeof OwnerServicesRoute
+  '/provider/profile': typeof ProviderProfileRoute
+  '/provider/requests': typeof ProviderRequestsRoute
+  '/provider/schedule': typeof ProviderScheduleRoute
+  '/provider/services': typeof ProviderServicesRoute
+  '/owner/': typeof OwnerIndexRoute
+  '/provider/': typeof ProviderIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/owner'
+    | '/provider'
+    | '/owner/bookings'
+    | '/owner/pets'
+    | '/owner/profile'
+    | '/owner/services'
+    | '/provider/profile'
+    | '/provider/requests'
+    | '/provider/schedule'
+    | '/provider/services'
+    | '/owner/'
+    | '/provider/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/owner/bookings'
+    | '/owner/pets'
+    | '/owner/profile'
+    | '/owner/services'
+    | '/provider/profile'
+    | '/provider/requests'
+    | '/provider/schedule'
+    | '/provider/services'
+    | '/owner'
+    | '/provider'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/owner'
+    | '/provider'
+    | '/owner/bookings'
+    | '/owner/pets'
+    | '/owner/profile'
+    | '/owner/services'
+    | '/provider/profile'
+    | '/provider/requests'
+    | '/provider/schedule'
+    | '/provider/services'
+    | '/owner/'
+    | '/provider/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  OwnerRoute: typeof OwnerRouteWithChildren
+  ProviderRoute: typeof ProviderRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +207,143 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/provider': {
+      id: '/provider'
+      path: '/provider'
+      fullPath: '/provider'
+      preLoaderRoute: typeof ProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner/': {
+      id: '/owner/'
+      path: '/'
+      fullPath: '/owner/'
+      preLoaderRoute: typeof OwnerIndexRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/bookings': {
+      id: '/owner/bookings'
+      path: '/bookings'
+      fullPath: '/owner/bookings'
+      preLoaderRoute: typeof OwnerBookingsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/pets': {
+      id: '/owner/pets'
+      path: '/pets'
+      fullPath: '/owner/pets'
+      preLoaderRoute: typeof OwnerPetsRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/profile': {
+      id: '/owner/profile'
+      path: '/profile'
+      fullPath: '/owner/profile'
+      preLoaderRoute: typeof OwnerProfileRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/owner/services': {
+      id: '/owner/services'
+      path: '/services'
+      fullPath: '/owner/services'
+      preLoaderRoute: typeof OwnerServicesRouteImport
+      parentRoute: typeof OwnerRoute
+    }
+    '/provider/': {
+      id: '/provider/'
+      path: '/'
+      fullPath: '/provider/'
+      preLoaderRoute: typeof ProviderIndexRouteImport
+      parentRoute: typeof ProviderRoute
+    }
+    '/provider/profile': {
+      id: '/provider/profile'
+      path: '/profile'
+      fullPath: '/provider/profile'
+      preLoaderRoute: typeof ProviderProfileRouteImport
+      parentRoute: typeof ProviderRoute
+    }
+    '/provider/requests': {
+      id: '/provider/requests'
+      path: '/requests'
+      fullPath: '/provider/requests'
+      preLoaderRoute: typeof ProviderRequestsRouteImport
+      parentRoute: typeof ProviderRoute
+    }
+    '/provider/schedule': {
+      id: '/provider/schedule'
+      path: '/schedule'
+      fullPath: '/provider/schedule'
+      preLoaderRoute: typeof ProviderScheduleRouteImport
+      parentRoute: typeof ProviderRoute
+    }
+    '/provider/services': {
+      id: '/provider/services'
+      path: '/services'
+      fullPath: '/provider/services'
+      preLoaderRoute: typeof ProviderServicesRouteImport
+      parentRoute: typeof ProviderRoute
+    }
   }
 }
 
+interface OwnerRouteChildren {
+  OwnerBookingsRoute: typeof OwnerBookingsRoute
+  OwnerPetsRoute: typeof OwnerPetsRoute
+  OwnerProfileRoute: typeof OwnerProfileRoute
+  OwnerServicesRoute: typeof OwnerServicesRoute
+  OwnerIndexRoute: typeof OwnerIndexRoute
+}
+
+const OwnerRouteChildren: OwnerRouteChildren = {
+  OwnerBookingsRoute: OwnerBookingsRoute,
+  OwnerPetsRoute: OwnerPetsRoute,
+  OwnerProfileRoute: OwnerProfileRoute,
+  OwnerServicesRoute: OwnerServicesRoute,
+  OwnerIndexRoute: OwnerIndexRoute,
+}
+
+const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
+
+interface ProviderRouteChildren {
+  ProviderProfileRoute: typeof ProviderProfileRoute
+  ProviderRequestsRoute: typeof ProviderRequestsRoute
+  ProviderScheduleRoute: typeof ProviderScheduleRoute
+  ProviderServicesRoute: typeof ProviderServicesRoute
+  ProviderIndexRoute: typeof ProviderIndexRoute
+}
+
+const ProviderRouteChildren: ProviderRouteChildren = {
+  ProviderProfileRoute: ProviderProfileRoute,
+  ProviderRequestsRoute: ProviderRequestsRoute,
+  ProviderScheduleRoute: ProviderScheduleRoute,
+  ProviderServicesRoute: ProviderServicesRoute,
+  ProviderIndexRoute: ProviderIndexRoute,
+}
+
+const ProviderRouteWithChildren = ProviderRoute._addFileChildren(
+  ProviderRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  OwnerRoute: OwnerRouteWithChildren,
+  ProviderRoute: ProviderRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
