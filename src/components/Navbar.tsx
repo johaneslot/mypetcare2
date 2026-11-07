@@ -26,9 +26,8 @@ export function Navbar() {
   const links = session?.role === "owner" ? OWNER_LINKS : session?.role === "provider" ? PROVIDER_LINKS : [];
 
   const doLogout = () => {
-    logout();
     setOpen(false);
-    navigate({ to: "/" });
+    navigate({ to: "/" }).then(logout);
   };
 
   return (

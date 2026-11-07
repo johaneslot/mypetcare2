@@ -9,7 +9,7 @@ interface AuthCtx {
   ready: boolean;
   session: Session | null;
   login: (email: string, password: string) => Session | null;
-  register: (email: string, password: string, role: Role | "") => ReturnType<typeof validateRegister> & { session?: Session };
+  register: (email: string, password: string, role: Role | "") => ReturnType<typeof validateRegister> & { session?: Session | undefined };
   logout: () => void;
 }
 

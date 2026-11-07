@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, PawPrint } from "lucide-react";
 import { z } from "zod";
 import { useAuth } from "@/lib/auth-context";
-import { dashboardFor, MSG_BAD_CREDENTIALS, ROLE_LABEL, type Role } from "@/lib/auth";
+import { dashboardFor, type RegisterErrors, MSG_BAD_CREDENTIALS, ROLE_LABEL, type Role } from "@/lib/auth";
 
 const searchSchema = z.object({ mode: z.enum(["login", "register"]).catch("login") });
 
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/auth")({
 const inputCls = (err?: string) =>
   `w-full rounded-xl border-2 bg-background px-4 py-3 outline-none transition focus:border-primary ${err ? "border-destructive bg-destructive/5" : "border-input"}`;
 
-function FieldError({ msg }: { msg?: string }) {
+function FieldError({ msg }: { msg?: string | undefined }) {
   return msg ? <p className="mt-1 text-sm font-semibold text-destructive">{msg}</p> : null;
 }
 
@@ -34,7 +34,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<Role | "">("");
-  const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const [errors, setErrors] = useState<RegisterErrors>({});
 
   useEffect(() => {
     if (ready && session) navigate({ to: dashboardFor(session.role), replace: true });
@@ -45,7 +45,7 @@ function AuthPage() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (mode === "login") {
-      const errs: Record<string, string> = {};
+      const errs: RegisterErrors = {};
       if (!email.trim()) errs.email = "El correo electrónico es obligatorio";
       if (!password) errs.password = "La contraseña es obligatoria";
       if (Object.keys(errs).length) return setErrors(errs);
@@ -55,7 +55,10 @@ function AuthPage() {
     } else {
       const res = register(email, password, role);
       if (res.session) navigate({ to: dashboardFor(res.session.role) });
-      else setErrors(res);
+      else {
+        const { session: _s, ...errs } = res;
+        setErrors(errs);
+      }
     }
   };
 

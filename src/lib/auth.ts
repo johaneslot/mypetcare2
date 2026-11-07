@@ -21,10 +21,10 @@ export const MSG_BAD_CREDENTIALS = "Correo o contraseña incorrectos";
 const norm = (e: string) => e.trim().toLowerCase();
 
 export interface RegisterErrors {
-  email?: string;
-  password?: string;
-  role?: string;
-  form?: string;
+  email?: string | undefined;
+  password?: string | undefined;
+  role?: string | undefined;
+  form?: string | undefined;
 }
 
 export function validateRegister(
