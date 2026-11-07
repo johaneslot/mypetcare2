@@ -33,3 +33,7 @@ use the editor.
 ## PetCare architecture
 - Auth is simulated client-side (src/lib/auth.ts pure rules + src/lib/auth-context.tsx with localStorage); keep rules pure so they can move to Lovable Cloud later.
 - Role access is enforced by layout routes owner.tsx / provider.tsx via RoleGuard; new role screens go as children of those layouts.
+
+## PetCare architecture
+- Auth is simulated client-side (src/lib/auth.ts pure rules + src/lib/auth-context.tsx with localStorage); keep rules pure so they can move to Lovable Cloud later.
+- Role access is enforced by layout routes owner.tsx / provider.tsx via RoleGuard; new role screens go as children of those layouts.
