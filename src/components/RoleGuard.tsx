@@ -4,13 +4,14 @@ import { useAuth } from "@/lib/auth-context";
 import { dashboardFor, type Role } from "@/lib/auth";
 
 export function RoleGuard({ role }: { role: Role }) {
-  const { ready, session } = useAuth();
+  const { ready, session, justLoggedOut } = useAuth();
   const navigate = useNavigate();
   useEffect(() => {
     if (!ready) return;
-    if (!session) navigate({ to: "/auth", search: { mode: "login" }, replace: true });
+    if (!session && justLoggedOut) navigate({ to: "/", replace: true });
+    else if (!session) navigate({ to: "/auth", search: { mode: "login" }, replace: true });
     else if (session.role !== role) navigate({ to: dashboardFor(session.role), replace: true });
-  }, [ready, session, role, navigate]);
+  }, [ready, session, justLoggedOut, role, navigate]);
 
   if (!ready || !session || session.role !== role)
     return <div className="grid min-h-[50vh] place-items-center text-muted-foreground">Verificando acceso…</div>;

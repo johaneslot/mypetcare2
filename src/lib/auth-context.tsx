@@ -7,6 +7,7 @@ interface Session {
 }
 interface AuthCtx {
   ready: boolean;
+  justLoggedOut: boolean;
   session: Session | null;
   login: (email: string, password: string) => Session | null;
   register: (email: string, password: string, role: Role | "") => ReturnType<typeof validateRegister> & { session?: Session | undefined };
@@ -19,6 +20,7 @@ const SESSION_KEY = "petcare_session";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [justLoggedOut, setJustLoggedOut] = useState(false);
   const [users, setUsers] = useState<User[]>(DEMO_USERS);
   const [session, setSession] = useState<Session | null>(null);
 
@@ -35,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const start = (s: Session) => {
+    setJustLoggedOut(false);
     setSession(s);
     localStorage.setItem(SESSION_KEY, JSON.stringify(s));
     return s;
@@ -42,6 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value: AuthCtx = {
     ready,
+    justLoggedOut,
     session,
     login: (email, password) => {
       const u = authenticate(users, email, password);
@@ -57,6 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { session: start({ email: nu.email, role }) };
     },
     logout: () => {
+      setJustLoggedOut(true);
       setSession(null);
       localStorage.removeItem(SESSION_KEY);
     },

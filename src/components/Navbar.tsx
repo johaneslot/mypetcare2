@@ -27,7 +27,8 @@ export function Navbar() {
 
   const doLogout = () => {
     setOpen(false);
-    navigate({ to: "/" }).then(logout);
+    logout();
+    navigate({ to: "/" });
   };
 
   return (
