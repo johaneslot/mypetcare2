@@ -8,7 +8,7 @@ describe("petcare rules", () => {
   it("accepts a complete service", () => expect(validateService(ok)).toEqual({}));
   it("has at least 4 sample listings", () => expect(toListings(SAMPLE_SERVICES, SAMPLE_PROFILES).length).toBeGreaterThanOrEqual(4));
   it("hides inactive services", () => {
-    const l = toListings([{ ...SAMPLE_SERVICES[0], active: false }], SAMPLE_PROFILES);
+    const l = toListings([{ ...SAMPLE_SERVICES[0]!, active: false }], SAMPLE_PROFILES);
     expect(l).toHaveLength(0);
   });
   it("filters by category and city", () => {

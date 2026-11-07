@@ -69,8 +69,9 @@ export const STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 export type ServiceInput = { title: string; category: Category | ""; description: string; price: string };
-export function validateService(i: ServiceInput): Record<string, string> {
-  const e: Record<string, string> = {};
+export type ServiceErrors = Partial<Record<"title" | "category" | "description" | "price", string>>;
+export function validateService(i: ServiceInput): ServiceErrors {
+  const e: ServiceErrors = {};
   if (!i.title.trim()) e.title = "El título es obligatorio";
   if (!i.category) e.category = "Selecciona una categoría";
   if (i.description.trim().length < MIN_DESCRIPTION)
@@ -81,8 +82,9 @@ export function validateService(i: ServiceInput): Record<string, string> {
 }
 
 export type PetInput = { name: string; species: string };
-export function validatePet(i: PetInput): Record<string, string> {
-  const e: Record<string, string> = {};
+export type PetErrors = Partial<Record<"name" | "species", string>>;
+export function validatePet(i: PetInput): PetErrors {
+  const e: PetErrors = {};
   if (!i.name.trim()) e.name = "El nombre es obligatorio";
   if (!i.species.trim()) e.species = "La especie es obligatoria";
   return e;

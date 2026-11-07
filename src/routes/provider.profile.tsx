@@ -24,7 +24,7 @@ function ProfilePage() {
   const email = session!.email;
   const existing = profiles.find((p) => p.email === email);
   const [f, setF] = useState<ProviderProfile>({ email, business: "", avatar: "🐾", city: "", phone: "", description: "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"business" | "city" | "phone", string>>>({});
   useEffect(() => {
     if (existing) setF(existing);
   }, [existing?.email]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -32,7 +32,7 @@ function ProfilePage() {
   const set = (k: keyof ProviderProfile) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const er: Record<string, string> = {};
+    const er: Partial<Record<"business" | "city" | "phone", string>> = {};
     if (!f.business.trim()) er.business = "El nombre del negocio es obligatorio";
     if (!f.city.trim()) er.city = "La ciudad es obligatoria";
     if (f.phone.replace(/\D/g, "").length < 7) er.phone = "Ingresa un teléfono válido";

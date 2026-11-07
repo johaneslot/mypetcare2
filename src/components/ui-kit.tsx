@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 export const inputCls =
   "w-full rounded-xl border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring";
-export const errCls = (bad?: string) => (bad ? "border-destructive" : "border-input");
+export const errCls = (bad?: string | undefined) => (bad ? "border-destructive" : "border-input");
 
-export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+export function Field({ label, error, children }: { label: string; error?: string | undefined; children: ReactNode }) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-bold">{label}</span>

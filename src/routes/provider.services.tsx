@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { AlertTriangle } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { usePetCare } from "@/lib/petcare-store";
-import { CATEGORIES, validateService, type ServiceInput } from "@/lib/petcare";
+import { CATEGORIES, validateService, type ServiceErrors, type ServiceInput } from "@/lib/petcare";
 import { btnGhost, btnPrimary, Empty, errCls, Field, inputCls, PageTitle, panel } from "@/components/ui-kit";
 
 export const Route = createFileRoute("/provider/services")({
@@ -29,7 +29,7 @@ function ServicesPage() {
   const hasProfile = profiles.some((p) => p.email === email);
   const [f, setF] = useState<ServiceInput>(BLANK);
   const [editing, setEditing] = useState<string | null>(null);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<ServiceErrors>({});
 
   const set = (k: keyof ServiceInput) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value } as ServiceInput);
   const submit = (e: React.FormEvent) => {

@@ -104,7 +104,7 @@ function DetailModal({ listing, onClose }: { listing: Listing | null; onClose: (
   const [pet, setPet] = useState("");
   const [date, setDate] = useState("");
   const [note, setNote] = useState("");
-  const [err, setErr] = useState<Record<string, string>>({});
+  const [err, setErr] = useState<Partial<Record<"pet" | "date", string>>>({});
   useEffect(() => { setBooking(false); setErr({}); setNote(""); setDate(""); setPet(""); }, [listing?.id]);
   if (!listing || !session) return null;
 
@@ -114,7 +114,7 @@ function DetailModal({ listing, onClose }: { listing: Listing | null; onClose: (
     toast.success("Guardado en tu Historial de Contactos");
   };
   const submit = () => {
-    const e: Record<string, string> = {};
+    const e: Partial<Record<"pet" | "date", string>> = {};
     if (!pet) e.pet = "Selecciona una mascota";
     if (!date) e.date = "Elige fecha y hora";
     else if (new Date(date) < new Date()) e.date = "La fecha debe ser futura";

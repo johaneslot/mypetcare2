@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
 import { usePetCare } from "@/lib/petcare-store";
-import { validatePet } from "@/lib/petcare";
+import { validatePet, type PetErrors } from "@/lib/petcare";
 import { btnGhost, btnPrimary, Empty, errCls, Field, inputCls, PageTitle, panel } from "@/components/ui-kit";
 
 export const Route = createFileRoute("/owner/pets")({
@@ -28,7 +28,7 @@ function PetsPage() {
   const mine = pets.filter((p) => p.ownerEmail === email);
   const [f, setF] = useState(BLANK);
   const [editing, setEditing] = useState<string | null>(null);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<PetErrors>({});
   const set = (k: keyof typeof BLANK) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
   const submit = (e: React.FormEvent) => {
