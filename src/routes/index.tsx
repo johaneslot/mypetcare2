@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarHeart, HeartPulse, ShieldCheck, Stethoscope } from "lucide-react";
+import type { ReactNode } from "react";
 import hero from "@/assets/hero-pets.jpg";
 
 export const Route = createFileRoute("/")({
@@ -58,7 +59,7 @@ function Index() {
   );
 }
 
-function RoleCard({ icon, title, items, tone }: { icon: React.ReactNode; title: string; items: string[]; tone: string }) {
+function RoleCard({ icon, title, items, tone }: { icon: ReactNode; title: string; items: string[]; tone: string }) {
   return (
     <div className="rounded-3xl border border-border bg-card p-8 shadow-soft">
       <div className={`grid h-12 w-12 place-items-center rounded-2xl ${tone}`}>{icon}</div>
