@@ -1,49 +1,51 @@
-# Mypetcare2
+# 🐾 PetCare — Plataforma Web de Servicios para Mascotas
 
-Actúa como un Ingeniero de Software Full-Stack experto en UX/UI. Quiero desarrollar un prototipo web interactivo y funcional (MVP) que después podamos escalar como aplicación web para una plataforma llamada "PetCare", orientada al cuidado de mascotas. 
+**PetCare** es una aplicación web diseñada como un directorio interactivo y sistema de gestión de citas que conecta a **Dueños de Mascotas** con **Proveedores de Servicios** locales (Veterinaria, Peluquería y Paseadores) de manera centralizada, confiable y segura.
 
-En esta fase inicial, configura el entorno base siguiendo estos lineamientos de diseño y arquitectura:
+🔗 **Aplicación desplegada:** [Ver PetCare en vivo]
+https://mypetcare2.vercel.app/
 
-1. Consistencia Visual (RQNF05): Usa una interfaz web intuitiva, amigable, limpia y responsiva (adaptable a escritorio). Utiliza una paleta de colores cálida orientada al cuidado de mascotas (tonos pastel suaves, verde veterinario, azul amigable o naranja suave).
+---
 
-2. Arquitectura de Roles: El sistema debe simular dos flujos o paneles de usuario completamente diferenciados desde la interfaz:
+## 🎯 Características Principales (MVP)
 
-   - Rol 1: Dueño de Mascota
+* **Autenticación y Control de Acceso por Roles:** Registro e inicio de sesión diferenciados para *Dueños de Mascotas* y *Proveedores de Servicios*, con protección de rutas privadas.
+* **Panel del Dueño de Mascota (`/owner`):**
+  * Gestión completa de perfiles de mascotas (CRUD: Nombre, Especie, Raza, Edad y Observaciones de salud).
+  * Buscador interactivo con filtros por categoría, ciudad/zona y palabra clave.
+  * Contacto directo vía WhatsApp con historial automático de proveedores contactados.
+  * Solicitud y seguimiento de citas en tiempo real (Pendiente, Aceptada, Rechazada, Completada, Cancelada).
+* **Panel del Proveedor de Servicios (`/provider`):**
+  * Configuración de perfil comercial (nombre del negocio, avatar, ciudad, teléfono y descripción).
+  * Publicación, edición y activación/inactivación de servicios ofertados.
+  * Gestión de solicitudes entrantes (aceptar o rechazar) y agenda operativa de citas.
 
-   - Rol 2: Proveedor de Servicios
+---
 
-3. Barra de navegación (Navbar): Debe ser persistente y adaptarse según el rol seleccionado para permitir la navegación entre las pantallas que desarrollaremos más adelante. Incluye un botón visible para simular el "Cierre de Sesión" (RQF08) que devuelva al usuario a la pantalla de bienvenida o login.
-Por favor, genera la landing page de bienvenida y la estructura general de navegación con rutas simuladas para comenzar.
+## 🏗️ Arquitectura y Programación Orientada a Objetos (POO)
 
-Luego que tengas esa parte inicial vamos a implementar el módulo de autenticación (Registro e Inicio de Sesión) bajo las historias de usuario HU01 y HU02. Crea una pantalla unificada o componentes interactivos para Login y Registro que cumplan las siguientes reglas:
+La lógica de negocio del sistema está estructurada en **TypeScript aplicando los pilares de la Programación Orientada a Objetos**:
 
-1. Registro de Usuarios (RQF01 / HU01):
-   - Formulario con campos: Correo electrónico, Contraseña y un Selector de Rol obligatorio (Dropdown o Radio buttons con opciones: "Dueño de Mascota" o "Proveedor de Servicios").
-   - Criterio de Aceptación: Si los campos están vacíos, resalta los campos con advertencias en rojo. Si el correo electrónico ya existe (simula que 'test@petcare.com' ya existe), muestra un mensaje de error: "Este correo electrónico ya está registrado".
-2. Inicio de Sesión (RQF02 / HU02):
-   - Formulario con campos: Correo electrónico y Contraseña.
-   - Criterio de Aceptación: Si las credenciales son correctas, redirige dinámicamente al Dashboard correspondiente según su rol. Si las credenciales son incorrectas, muestra en pantalla de forma clara: "Correo o contraseña incorrectos".
-3. Control de Accesos: Añade un mecanismo en el frontend (estado global simulado) para que el Dashboard de Proveedor no muestre opciones de Dueño y viceversa.
+* **Abstracción y Herencia (`src/lib/auth.ts`):** Clase base abstracta `Usuario` extendida por las subclases `DuenoMascota` y `ProveedorServicios`, aplicando polimorfismo en la resolución de rutas (`obtenerRutaDashboard()`).
+* **Encapsulamiento y Entidades (`src/lib/petcare.ts`):** Clases `Mascota`, `Servicio`, `Reserva` (con máquina de estados encapsulada para validar transiciones) y `CatalogoServicios`.
+* **Persistencia Sincronizada (`src/lib/petcare-store.tsx`):** Gestión de estado global con React Context y `localStorage`, permitiendo probar la interacción entre ambos roles en el mismo navegador.
 
-This project was built with [Lovable](https://lovable.dev).
+---
 
-**Live app**: https://mypetcare2.lovable.app
+## 🧪 Cuentas Demo para Pruebas
 
-## Build with Lovable
+Para evaluar la plataforma sin necesidad de crear una cuenta desde cero, puedes utilizar las credenciales precargadas en la pantalla de inicio de sesión (`/auth`):
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bc14b12a-f592-4477-97d0-90af58586223).
+| Rol | Correo Electrónico | Contraseña |
+| :--- | :--- | :--- |
+| **Dueño de Mascota** | `test@petcare.com` | `123456` |
+| **Proveedor de Servicios** | `proveedor@petcare.com` | `123456` |
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## 🚀 Instalación y Ejecución Local
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/johaneslot/mypetcare2.git](https://github.com/johaneslot/mypetcare2.git)
+   cd mypetcare2
