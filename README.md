@@ -11,10 +11,11 @@ https://mypetcare2.vercel.app/
 
 * **Autenticación y Control de Acceso por Roles:** Registro e inicio de sesión diferenciados para *Dueños de Mascotas* y *Proveedores de Servicios*, con protección de rutas privadas.
 * **Panel del Dueño de Mascota (`/owner`):**
-  * Gestión completa de perfiles de mascotas (CRUD: Nombre, Especie, Raza, Edad y Observaciones de salud).
+  * Gestión completa de perfiles de mascotas (Nombre, Especie, Raza, Edad y Observaciones de salud).
   * Buscador interactivo con filtros por categoría, ciudad/zona y palabra clave.
   * Contacto directo vía WhatsApp con historial automático de proveedores contactados.
   * Solicitud y seguimiento de citas en tiempo real (Pendiente, Aceptada, Rechazada, Completada, Cancelada).
+  * CRUD completo al crear, gestionar, eliminar reservas de servicios y perfiles de los usuarios.
 * **Panel del Proveedor de Servicios (`/provider`):**
   * Configuración de perfil comercial (nombre del negocio, avatar, ciudad, teléfono y descripción).
   * Publicación, edición y activación/inactivación de servicios ofertados.
