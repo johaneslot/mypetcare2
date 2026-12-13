@@ -1,9 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
-  canTransition,
+  CatalogoServicios,
+  Mascota,
+  Reserva,
   SAMPLE_PROFILES,
   SAMPLE_SERVICES,
-  toListings,
+  Servicio,
   type Booking,
   type BookingStatus,
   type Contact,
@@ -20,6 +22,7 @@ interface Data {
   bookings: Booking[];
   contacts: Contact[];
 }
+
 const EMPTY: Data = { profiles: [], services: [], pets: [], bookings: [], contacts: [] };
 const KEY = "petcare_data";
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -36,11 +39,13 @@ interface Store extends Data {
   setBookingStatus: (id: string, status: BookingStatus) => void;
   markOwnerSeen: (ownerEmail: string) => void;
 }
+
 const Ctx = createContext<Store | null>(null);
 
 export function PetCareProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Data>(EMPTY);
   const [loaded, setLoaded] = useState(false);
+
   useEffect(() => {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -55,6 +60,7 @@ export function PetCareProvider({ children }: { children: ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
+
   useEffect(() => {
     if (loaded) localStorage.setItem(KEY, JSON.stringify(data));
   }, [data, loaded]);
@@ -65,33 +71,79 @@ export function PetCareProvider({ children }: { children: ReactNode }) {
 
   const store: Store = {
     ...data,
-    listings: toListings([...data.services, ...SAMPLE_SERVICES], [...data.profiles, ...SAMPLE_PROFILES]),
+    listings: CatalogoServicios.generarListadoActivo(
+      [...data.services, ...SAMPLE_SERVICES],
+      [...data.profiles, ...SAMPLE_PROFILES]
+    ),
     saveProfile: (p) => up((d) => ({ ...d, profiles: [...d.profiles.filter((x) => x.email !== p.email), p] })),
-    upsertService: (s) => up((d) => ({ ...d, services: upsert(d.services, { ...s, id: s.id ?? uid() }) })),
+    upsertService: (s) =>
+      up((d) => {
+        const instancia = new Servicio(s.id ?? uid(), s.providerEmail, s.title, s.category, s.description, s.price, s.active);
+        return { ...d, services: upsert(d.services, instancia.toDTO()) };
+      }),
     toggleService: (id) =>
-      up((d) => ({ ...d, services: d.services.map((s) => (s.id === id ? { ...s, active: !s.active } : s)) })),
-    upsertPet: (p) => up((d) => ({ ...d, pets: upsert(d.pets, { ...p, id: p.id ?? uid() }) })),
+      up((d) => ({
+        ...d,
+        services: d.services.map((s) => {
+          if (s.id !== id) return s;
+          const instancia = new Servicio(s.id, s.providerEmail, s.title, s.category, s.description, s.price, s.active);
+          instancia.alternarDisponibilidad();
+          return instancia.toDTO();
+        }),
+      })),
+    upsertPet: (p) =>
+      up((d) => {
+        const instancia = new Mascota(p.id ?? uid(), p.ownerEmail, p.name, p.species, p.breed, p.age, p.health);
+        return { ...d, pets: upsert(d.pets, instancia.toDTO()) };
+      }),
     deletePet: (id) => up((d) => ({ ...d, pets: d.pets.filter((p) => p.id !== id) })),
     addContact: (c) =>
       up((d) => ({ ...d, contacts: [{ ...c, id: uid(), at: new Date().toISOString() }, ...d.contacts] })),
     requestBooking: (b) =>
-      up((d) => ({ ...d, bookings: [{ ...b, id: uid(), status: "pending", seenByOwner: true }, ...d.bookings] })),
+      up((d) => {
+        const nuevaReserva = new Reserva(
+          uid(),
+          b.ownerEmail,
+          b.providerEmail,
+          b.serviceTitle,
+          b.business,
+          b.petName,
+          b.date,
+          b.note,
+          "pending",
+          true
+        );
+        return { ...d, bookings: [nuevaReserva.toDTO(), ...d.bookings] };
+      }),
     setBookingStatus: (id, status) =>
       up((d) => ({
         ...d,
-        bookings: d.bookings.map((b) =>
-          b.id === id && canTransition(b.status, status)
-            ? { ...b, status, seenByOwner: status === "cancelled" }
-            : b,
-        ),
+        bookings: d.bookings.map((b) => {
+          if (b.id !== id) return b;
+          const instancia = new Reserva(
+            b.id,
+            b.ownerEmail,
+            b.providerEmail,
+            b.serviceTitle,
+            b.business,
+            b.petName,
+            b.date,
+            b.note,
+            b.status,
+            b.seenByOwner
+          );
+          instancia.cambiarEstado(status);
+          return instancia.toDTO();
+        }),
       })),
     markOwnerSeen: (email) =>
       up((d) =>
         d.bookings.some((b) => b.ownerEmail === email && !b.seenByOwner)
           ? { ...d, bookings: d.bookings.map((b) => (b.ownerEmail === email ? { ...b, seenByOwner: true } : b)) }
-          : d,
+          : d
       ),
   };
+
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
 
